@@ -19,7 +19,7 @@ export default function ModalForm({
   productOptions = [],
 }) {
   return (
-    <form className="space-y-4 sm:space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {formFields.map((field, index) => {
         if (!shouldShowField(field)) return null;
         return (
@@ -61,6 +61,6 @@ export default function ModalForm({
           </div>
         );
       })}
-    </form>
+    </div>
   );
 }

@@ -1,9 +1,8 @@
 import Background from "@/components/Background";
-import React from "react";
 
 const LoginLayout = ({ children }) => {
   return (
-    <div className="min-h-screen">
+    <div className="relative h-dvh overflow-hidden">
       <Background />
       {children}
     </div>

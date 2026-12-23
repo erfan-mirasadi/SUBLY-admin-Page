@@ -20,11 +20,5 @@ export const userFormFields = [
     required: true,
     placeholder: "مثال: 09123456789",
   },
-  { name: "discount_code", label: "کد تخفیف", placeholder: "کد تخفیف" },
-  {
-    name: "last_order_id",
-    label: "آخرین سفارش",
-    placeholder: "شناسه آخرین سفارش",
-  },
   { name: "created_at", label: "تاریخ ایجاد", readOnly: true },
 ];

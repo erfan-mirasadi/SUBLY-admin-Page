@@ -1,52 +1,10 @@
+import { PLAN_STATUSES } from "@/components/pricing/planStatus";
+
+// Prices are not typed here: they are calculated on the pricing page.
 export const productPlanFormFields = [
-  {
-    name: "title",
-    label: "عنوان پلن",
-    required: true,
-    placeholder: "عنوان پلن",
-  },
-  {
-    name: "price",
-    label: "قیمت",
-    required: true,
-    type: "number",
-    placeholder: "قیمت",
-  },
-  {
-    name: "state",
-    label: "آیا تخفیف دارد؟",
-    type: "switch",
-    required: false,
-    onValue: "outlet",
-    offValue: null,
-    defaultValue: null,
-  },
-  {
-    name: "is_available",
-    label: "موجودی محصول",
-    type: "switch",
-    required: false,
-  },
-  {
-    name: "discount_price",
-    label: "قیمت تخفیف‌خورده",
-    required: false,
-    type: "number",
-    placeholder: "قیمت تخفیف‌خورده",
-    conditional: {
-      field: "state",
-      value: "outlet",
-      message: "اگر می‌خواهید تخفیف اعمال شود، مقدار را وارد کنید.",
-    },
-    validate: (value, formData) => {
-      if (formData.state !== "outlet") return null;
-      const price = parseFloat(formData.price) || 0;
-      const discount = parseFloat(value) || 0;
-      return discount <= price
-        ? null
-        : "میزان تخفیف باید کمتر از قیمت اصلی باشد!";
-    },
-  },
+  { name: "title", label: "عنوان پلن", required: true, placeholder: "مثلا ماهانه" },
+  { name: "months", label: "مدت (ماه)", required: true, type: "number", placeholder: "۱ یا ۱۲" },
+  { name: "status", label: "وضعیت", required: true, type: "select", options: PLAN_STATUSES },
   {
     name: "product_entry_id",
     label: "شناسه ورودی محصول",

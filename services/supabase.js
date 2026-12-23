@@ -1,8 +1,14 @@
 import { createClient } from "@supabase/supabase-js";
 
-// Read Supabase credentials from environment variables
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_KEY;
-const supabase = createClient(supabaseUrl, supabaseKey);
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL,
+  process.env.NEXT_PUBLIC_SUPABASE_KEY
+);
 
 export default supabase;
+
+export async function rows(query) {
+  const { data, error } = await query;
+  if (error) throw new Error(error.message);
+  return data;
+}

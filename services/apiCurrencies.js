@@ -1,44 +1,20 @@
-import supabase from "./supabase";
+import supabase, { rows } from "./supabase";
 
-export async function getApiCurrencies() {
-  const { data, error } = await supabase.from("currencies").select("*");
-  if (error) {
-    console.error("Error fetching currencies:", error);
-  }
-  return data;
-}
+export const getRates = async () => {
+  const [currencies, effective] = await Promise.all([
+    rows(supabase.from("currencies").select("*").in("name", ["USD", "TRY"]).order("name", { ascending: false })),
+    rows(supabase.from("effective_rates").select("*")),
+  ]);
+  return currencies.map((currency) => ({
+    ...currency,
+    ...effective.find((rate) => rate.currency === currency.name),
+  }));
+};
 
-export async function createCurrencies(newcurrencies) {
-  const { data, error } = await supabase
-    .from("currencies")
-    .insert([newcurrencies]);
-  if (error) {
-    console.error("Error creating currencies:", error);
-    return error;
-  }
-  return data;
-}
-
-export async function updateCurrencies(id, updatedcurrencies) {
-  const { data, error } = await supabase
-    .from("currencies")
-    .update(updatedcurrencies)
-    .eq("id", id);
-  if (error) {
-    console.error("Error updating currencies:", error);
-    return error;
-  }
-  return data;
-}
-
-export async function deleteCurrencies(id) {
-  const { data, error } = await supabase
-    .from("currencies")
-    .delete()
-    .eq("id", id);
-  if (error) {
-    console.error("Error deleting currencies:", error);
-    return error;
-  }
-  return data;
-}
+export const setManualRate = (name, manual_price) =>
+  rows(
+    supabase
+      .from("currencies")
+      .update({ manual_price, manual_set_at: manual_price && new Date().toISOString() })
+      .eq("name", name)
+  );

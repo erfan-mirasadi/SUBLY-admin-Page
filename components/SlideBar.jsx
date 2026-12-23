@@ -1,150 +1,92 @@
-import Link from "next/link";
 import { useState } from "react";
-import { signOut, useSession } from "next-auth/react";
-import { toast } from "sonner";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { MenuIcon, XIcon } from "lucide-react";
+import { useAuth } from "@/components/AuthGate";
+import { signOut } from "@/services/apiAuth";
 
-const links = [
+const sections = [
   {
-    title: "dashboard",
+    title: "فروش",
     links: [
-      {
-        name: "currencies",
-      },
-      {
-        name: "coupons",
-      },
+      { name: "سفارش‌ها", href: "/customers/orders" },
+      { name: "قیمت‌ها", href: "/dashboard/pricing" },
+      { name: "نرخ ارز", href: "/dashboard/currencies" },
+      { name: "تنظیمات", href: "/dashboard/settings" },
+      { name: "کد تخفیف", href: "/dashboard/coupons" },
     ],
   },
   {
-    title: "product",
+    title: "کاتالوگ",
     links: [
-      {
-        name: "companies",
-      },
-      {
-        name: "categories",
-      },
-      {
-        name: "allProducts",
-      },
+      { name: "محصولات", href: "/product/allProducts" },
+      { name: "دسته‌بندی‌ها", href: "/product/categories" },
+      { name: "شرکت‌ها", href: "/product/companies" },
     ],
   },
   {
-    title: "customers",
+    title: "سایر",
     links: [
-      {
-        name: "users",
-      },
-      {
-        name: "orders",
-      },
+      { name: "مشتری‌ها", href: "/customers/users" },
+      { name: "آمار و حساب من", href: "/dashboard" },
     ],
   },
 ];
 
-function SlideBar() {
-  const [openNavigation, setOpenNavigation] = useState(true);
-  const { data: session } = useSession();
-
-  const toggleNavigation = () => {
-    setOpenNavigation(!openNavigation);
-  };
-
-  const handleLogout = async () => {
-    try {
-      await signOut({
-        redirect: true,
-        callbackUrl: "/",
-      });
-      toast.success("خروج موفقیت‌آمیز بود");
-    } catch (error) {
-      toast.error("خطا در خروج");
-    }
-  };
+export default function SlideBar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const { pathname } = useRouter();
+  const user = useAuth();
+  const Icon = isOpen ? XIcon : MenuIcon;
 
   return (
-    <div className="flex h-screen">
+    <>
       <button
-        className="fixed top-6 right-6 bg-[#1B1B2E] border-1 border-[#AC6AFF]/90 rounded-full flex lg:hidden items-center justify-center w-14 h-14 group z-40 shadow-xl cursor-pointer"
-        onClick={toggleNavigation}
+        type="button"
+        aria-label={isOpen ? "بستن منو" : "باز کردن منو"}
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen(!isOpen)}
+        className="fixed top-4 right-4 z-40 flex size-12 cursor-pointer items-center justify-center rounded-full border border-[#AC6AFF]/90 bg-[#1B1B2E] text-white shadow-xl lg:hidden"
       >
-        <div className="relative w-8 h-8 flex items-center justify-center">
-          {/* خط بالا */}
-          <span
-            className={`absolute left-0 w-full h-[4px] bg-white rounded transition-all duration-500 ${
-              openNavigation
-                ? "top-1/2 rotate-0 opacity-50 "
-                : " top-2 rotate-0"
-            }`}
-          />
-          {/* خط وسط */}
-          <span
-            className={`absolute left-0 w-full h-[4px] bg-white rounded transition-all duration-400 ${
-              openNavigation
-                ? "opacity-0"
-                : "top-1/2 -translate-y-1/2 opacity-100"
-            }`}
-          />
-          {/* خط پایین */}
-          <span
-            className={`absolute left-0 w-full h-[4px] bg-white rounded transition-all duration-300 ${
-              openNavigation
-                ? "top-1/2 -rotate-0 opacity-50"
-                : "bottom-2 rotate-0"
-            }`}
-          />
-        </div>
+        <Icon />
       </button>
-
       <nav
-        className={`${
-          openNavigation ? "translate-x-0" : "-translate-x-full"
-        } fixed top-0 left-0 h-full w-[215px] backdrop-blur-md lg:translate-x-0 transition-transform duration-300 ease-in-out z-20`}
+        aria-label="منوی پنل"
+        className={`fixed top-0 left-0 z-20 flex h-dvh w-[215px] flex-col border-r border-[#252134] bg-[#1B1B2E] transition-transform duration-300 lg:visible lg:translate-x-0 ${
+          isOpen ? "translate-x-0" : "invisible -translate-x-full"
+        }`}
       >
-        <div className="h-full flex flex-col">
-          <div className="pt-15 pb-6 px-12 lg:p-6">
-            <span className="font-bold text-amber-50 text-3xl">SUBLY</span>
-            {session && (
-              <div className="mt-4 text-sm text-gray-400">
-                <p>Hello🧍🏻{session.user?.name || session.user?.email}</p>
-              </div>
-            )}
-          </div>
-          <div className="flex-1 overflow-y-auto px-9">
-            <div className="absolute top-0 left-50 w-[1px] h-full bg-[#252134] blur-xs pointer-events-none"></div>
-            {links.map((item) => (
-              <div key={item.title} className="mb-6">
-                <Link href={`/${item.title}`}>
-                  <p className="text-gray-400 uppercase hover:text-[#AC6AFF]/50 cursor-pointer mb-3">
-                    {item.title}
-                  </p>
-                </Link>
-                <div className="space-y-3 pr-3.5">
-                  {item.links.map((link) => (
-                    <div key={link.name}>
-                      <Link href={`/${item.title}/${link.name}`}>
-                        <span className="capitalize text-gray-300 cursor-pointer hover:text-[#AC6AFF]/90 block py-2 hover:border hover:border-[#252134] hover:rounded-2xl text-center">
-                          {link.name}
-                        </span>
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="px-6 pb-6">
-            <button
-              onClick={handleLogout}
-              className="w-full text-gray-300 hover:text-[#AC6AFF]/90 block py-2 hover:border font-extrabold hover:border-[#252134] hover:rounded-2xl text-center cursor-pointer"
-            >
-              SignOut 👋🏼
-            </button>
-          </div>
+        <div className="p-6">
+          <span className="text-3xl font-bold text-amber-50">SUBLY</span>
+          <p dir="ltr" className="mt-2 truncate text-right text-xs text-gray-400">
+            {user.user_metadata.name || user.email}
+          </p>
         </div>
+        <div className="flex-1 space-y-6 overflow-y-auto px-5">
+          {sections.map((section) => (
+            <div key={section.title}>
+              <p className="mb-2 text-xs text-gray-500">{section.title}</p>
+              {section.links.map(({ name, href }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={pathname === href ? "page" : undefined}
+                  className="block rounded-xl px-3 py-2 text-sm text-gray-300 hover:text-[#C9A2FF] aria-[current=page]:bg-[#252134] aria-[current=page]:text-[#C9A2FF]"
+                >
+                  {name}
+                </Link>
+              ))}
+            </div>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={signOut}
+          className="m-5 cursor-pointer rounded-xl py-2 text-gray-300 hover:text-[#C9A2FF]"
+        >
+          خروج
+        </button>
       </nav>
-    </div>
+    </>
   );
 }
-
-export default SlideBar;

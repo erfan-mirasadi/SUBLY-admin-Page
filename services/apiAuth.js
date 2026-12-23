@@ -1,20 +1,13 @@
-import supabase from "./supabase";
+import supabase, { rows } from "./supabase";
 
-export async function Login({ email, password }) {
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
-  if (error) {
-    throw new Error(error.message);
-  }
-  return data;
-}
+const redirectTo = () => `${window.location.origin}/reset-password`;
 
-export async function Logout() {
-  const { error } = await supabase.auth.signOut();
-  if (error) {
-    throw new Error(error.message);
-  }
-  return { success: true };
-}
+export const signIn = (email, password) =>
+  rows(supabase.auth.signInWithPassword({ email, password }));
+
+export const signOut = () => supabase.auth.signOut();
+
+export const sendPasswordReset = (email) =>
+  rows(supabase.auth.resetPasswordForEmail(email, { redirectTo: redirectTo() }));
+
+export const updateAccount = (changes) => rows(supabase.auth.updateUser(changes));

@@ -1,7 +1,9 @@
 import supabase from "./supabase";
 
 export async function getApiUsers() {
-  const { data, error } = await supabase.from("users").select("*");
+  const { data, error } = await supabase
+    .from("users")
+    .select("id, name, last_name, phone, created_at");
   if (error) {
     console.error("Error fetching API users:", error);
   }

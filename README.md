@@ -17,7 +17,7 @@ yarn dev
 | Variable | Value |
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Project URL |
-| `NEXT_PUBLIC_SUPABASE_KEY` | Public (anon) key. Never put the service role key in this project |
+| `NEXT_PUBLIC_SUPABASE_KEY` | Publishable key (`sb_publishable_…`). Never put the service role key in this project |
 | `NEXT_PUBLIC_SHOP_URL` | Shop address without a trailing slash, for example `https://www.sably.ir` |
 
 The database schema and migrations live in the shop repository, under `supabase/`.

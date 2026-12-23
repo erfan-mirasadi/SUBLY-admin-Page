@@ -11,7 +11,7 @@ export default function RateCard({ rate }) {
   const details = [
     ["منبع", rate.source ?? "-"],
     ["زمان اعلام در منبع", formatDateTime(rate.quoted_at)],
-    ["آخرین دریافت موفق", formatDateTime(rate.checked_at)],
+    ["آخرین بررسی موفق", formatDateTime(rate.checked_at)],
     ["نرخ خودکار", formatToman(rate.price)],
   ];
 
@@ -28,7 +28,7 @@ export default function RateCard({ rate }) {
           }`}
         >
           {rate.is_manual ? "دستی، " : ""}
-          {rate.is_fresh ? "معتبر" : "قدیمی، خرید مستقیم بسته است"}
+          {rate.is_fresh ? "معتبر" : "قدیمی، قیمت‌ها در سایت دیده نمی‌شوند"}
         </span>
       </div>
       <dl className="grid grid-cols-2 gap-3 text-sm">

@@ -5,8 +5,8 @@ import { getInterest } from "@/services/apiOrders";
 
 const EVENTS = {
   plan_select: "انتخاب دوره",
-  order_start: "افزودن به سبد",
-  telegram_click: "تلگرام",
+  order_start: "خرید در تلگرام",
+  telegram_click: "پیام تلگرام",
   whatsapp_click: "واتساپ",
 };
 

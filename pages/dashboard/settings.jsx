@@ -14,7 +14,7 @@ const NUMBER_FIELDS = [
   { name: "payment_fee_toman", label: "کارمزد پرداخت ثابت (تومان)", step: "1", min: 0 },
   { name: "min_profit_toman", label: "حداقل سود هر فروش (تومان)", step: "1", min: 0 },
   { name: "rounding_toman", label: "رند کردن رو به بالا (تومان)", step: "1", min: 1 },
-  { name: "max_rate_age_hours", label: "بسته شدن خرید وقتی نرخ قدیمی‌تر است از (ساعت)", step: "1", min: 1 },
+  { name: "max_rate_age_hours", label: "پنهان شدن قیمت‌ها وقتی از اعلام نرخ در منبع گذشته باشد (ساعت)", step: "1", min: 1 },
   { name: "max_rate_change_pct", label: "بیشترین تغییر نرخ بدون تایید منبع دوم (٪)", step: "0.1", min: 0.1 },
 ];
 

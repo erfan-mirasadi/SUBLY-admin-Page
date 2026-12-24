@@ -7,7 +7,6 @@ const EVENTS = {
   plan_select: "افزودن به سبد",
   order_start: "استعلام در تلگرام",
   telegram_click: "پیام تلگرام",
-  whatsapp_click: "واتساپ",
 };
 
 function groupBySlug(counts) {

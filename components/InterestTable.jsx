@@ -4,8 +4,8 @@ import { formatNumber } from "@/lib/format";
 import { getInterest } from "@/services/apiOrders";
 
 const EVENTS = {
-  plan_select: "انتخاب دوره",
-  order_start: "خرید در تلگرام",
+  plan_select: "افزودن به سبد",
+  order_start: "استعلام در تلگرام",
   telegram_click: "پیام تلگرام",
   whatsapp_click: "واتساپ",
 };

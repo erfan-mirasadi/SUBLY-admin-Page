@@ -36,6 +36,8 @@ async function savePlan({ plan, values }) {
     updatePlan(plan.plan_id, {
       markup_pct: numberOrNull(values.markup_pct),
       price_override: numberOrNull(values.price_override),
+      state: values.discount ? "outlet" : null,
+      discount_price: numberOrNull(values.discount),
     }),
   ]);
 }
@@ -70,7 +72,7 @@ export default function PlanDialog({ plan, onClose }) {
               option={plan.options.find((option) => option.currency === currency)}
             />
           ))}
-          <fieldset className="grid gap-4 sm:grid-cols-3">
+          <fieldset className="grid items-end gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-2 text-sm">
               درصد سود این پلن
               <Input name="markup_pct" type="number" min="0" step="0.01" dir="ltr" defaultValue={plan.plan_markup_pct ?? ""} placeholder="پیش‌فرض" />
@@ -82,6 +84,10 @@ export default function PlanDialog({ plan, onClose }) {
             <label className="flex flex-col gap-2 text-sm">
               قیمت دستی (تومان)
               <Input name="price_override" type="number" min="1" step="1" dir="ltr" defaultValue={plan.price_override ?? ""} placeholder="خودکار" />
+            </label>
+            <label className="flex flex-col gap-2 text-sm">
+              مبلغ تخفیف (تومان)
+              <Input name="discount" type="number" min="1" max={plan.list_price ?? undefined} step="1" dir="ltr" defaultValue={plan.discount_toman ?? ""} placeholder="بدون تخفیف" />
             </label>
           </fieldset>
           <Button type="submit" variant="secondary" disabled={save.isPending}>

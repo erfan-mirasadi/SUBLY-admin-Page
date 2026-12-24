@@ -61,6 +61,9 @@ export default function PlanRow({ plan, onEdit }) {
         {plan.currency ? formatToman(plan.fee_toman + plan.tax_toman) : "-"}
       </td>
       <td className="p-3 font-bold whitespace-nowrap">
+        {plan.list_price > plan.selling_price && (
+          <s className="block text-xs font-normal text-gray-400">{formatToman(plan.list_price)}</s>
+        )}
         {formatToman(plan.selling_price)}
         {plan.price_override && <p className="text-xs font-normal text-amber-300">قیمت دستی</p>}
       </td>
